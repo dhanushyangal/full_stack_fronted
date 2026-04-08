@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, GraduationCap, Users, ListTodo, FileCheck, BarChart3, Bell } from 'lucide-react';
+import { ArrowRight, GraduationCap, Users, ListTodo, FileCheck, BarChart3, Bell, LayoutDashboard } from 'lucide-react';
+import { useAuth } from '@clerk/clerk-react';
 import Navbar from '@/components/Navbar';
 import { Button } from '@/components/ui/button';
 
 export default function Landing() {
+  const { isLoaded, isSignedIn } = useAuth();
+
   return (
     <div className="min-h-screen bg-muted/30">
       <Navbar />
@@ -16,13 +19,26 @@ export default function Landing() {
             Teachers create &amp; monitor projects. Students collaborate &amp; submit work.
             Track progress, manage milestones, and grade submissions — all in one place.
           </p>
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-            <Button asChild size="lg" className="gap-2">
-              <Link to="/signup">Get started <ArrowRight className="h-4 w-4" /></Link>
-            </Button>
-            <Button asChild variant="outline" size="lg">
-              <Link to="/login">Sign in</Link>
-            </Button>
+          <div className="mt-10 flex min-h-[44px] flex-wrap items-center justify-center gap-3">
+            {!isLoaded ? (
+              <span className="h-11 w-56 animate-pulse rounded-md bg-muted" aria-hidden />
+            ) : isSignedIn ? (
+              <Button asChild size="lg" className="gap-2">
+                <Link to="/dashboard">
+                  <LayoutDashboard className="h-4 w-4" />
+                  Go to dashboard
+                </Link>
+              </Button>
+            ) : (
+              <>
+                <Button asChild size="lg" className="gap-2">
+                  <Link to="/signup">Get started <ArrowRight className="h-4 w-4" /></Link>
+                </Button>
+                <Button asChild variant="outline" size="lg">
+                  <Link to="/login">Sign in</Link>
+                </Button>
+              </>
+            )}
           </div>
         </div>
 
